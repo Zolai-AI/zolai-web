@@ -11,7 +11,7 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['tests/**/*.test.{ts,tsx}'],
-    exclude: ['node_modules', 'dist', '.next', 'out'],
+    exclude: ['node_modules', 'dist', '.next', 'out', 'tests/unit/zolai-domain.test.ts', 'tests/unit/permission-system.test.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],

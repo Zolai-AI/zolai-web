@@ -1,5 +1,6 @@
 # Progress Tracker
 
+**Last reviewed:** 2026-11-25 (workspace plan refresh; verify statuses against current repo evidence before execution)
 ## 2026-09-28 — Edge Monitor cron thinned to daily
 - `.github/workflows/monitor.yml`: cron `0 */6 * * *` → `0 8 * * *` (daily 08:00 UTC).
 - Commit `fb3c2a8` pushed to `origin/main`. Tree clean.

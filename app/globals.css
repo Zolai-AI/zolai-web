@@ -132,6 +132,20 @@
   /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+  /* Radix/react-remove-scroll locks body scroll on Select/Dialog open and adds
+     scrollbar compensation. With a stable gutter the compensation is redundant
+     and shrinks content width; zero it so layout width never changes. */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+  html body[data-scroll-locked] .right-scroll-bar-position {
+    right: 0 !important;
+  }
+  html body[data-scroll-locked] .width-before-scroll-bar {
+    margin-right: 0 !important;
   }
   /* Selection color matches brand */
   ::selection {
@@ -149,84 +163,84 @@
   .article-content {
     @apply text-foreground;
   }
-  
+
   .article-content p {
     @apply mb-4 leading-relaxed;
   }
-  
+
   .article-content h1,
   .article-content h2,
   .article-content h3,
   .article-content h4 {
     @apply font-bold mb-4 mt-8;
   }
-  
+
   .article-content h1 {
     @apply text-3xl;
   }
-  
+
   .article-content h2 {
     @apply text-2xl;
   }
-  
+
   .article-content h3 {
     @apply text-xl;
   }
-  
+
   .article-content ul,
   .article-content ol {
     @apply mb-4 pl-6;
   }
-  
+
   .article-content ul {
     @apply list-disc;
   }
-  
+
   .article-content ol {
     @apply list-decimal;
   }
-  
+
   .article-content li {
     @apply mb-2;
   }
-  
+
   .article-content blockquote {
     @apply border-l-4 border-primary pl-4 italic my-4;
   }
-  
+
   .article-content code {
     @apply bg-muted px-1 py-0.5 rounded text-sm font-mono;
   }
-  
+
   .article-content pre {
     @apply bg-muted p-4 rounded-lg overflow-x-auto my-4;
   }
-  
+
   .article-content pre code {
     @apply bg-transparent p-0;
   }
-  
+
   .article-content a {
     @apply text-primary underline hover:text-primary/80;
   }
-  
+
   .article-content img {
     @apply rounded-lg my-4;
   }
-  
+
   .article-content hr {
     @apply my-8 border-border;
   }
-  
+
   .article-content table {
     @apply w-full my-4 border-collapse;
   }
-  
+
   .article-content th,
   .article-content td {
     @apply border border-border px-4 py-2;
   }
-  
+
   .article-content th {
     @apply bg-muted font-semibold;
   }

@@ -32,7 +32,8 @@
     "test:install": "playwright install --with-deps",
     "test:seed": "tsx tests/fixtures/seed-test-data.ts",
     "test:cleanup": "tsx tests/fixtures/seed-test-data.ts cleanup",
-    "seed:notifications": "tsx scripts/create-notification-templates.ts"
+    "seed:notifications": "tsx scripts/create-notification-templates.ts",
+    "test:unit:bun": "bun test tests/unit/zolai-domain.test.ts tests/unit/permission-system.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.88.0",
