@@ -26,13 +26,13 @@ export function parseUserAgent(ua: string): ParsedUserAgent {
     result.osName = 'Windows';
     const match = ua.match(/windows nt ([\d.]+)/i);
     if (match) result.osVersion = match[1];
-  } else if (/macintosh|mac os/i.test(ua)) {
-    result.osName = 'macOS';
-    const match = ua.match(/mac os x ([\d_]+)/i);
-    if (match) result.osVersion = match[1].replace(/_/g, '.');
   } else if (/iphone|ipad|ipod/i.test(ua)) {
     result.osName = 'iOS';
     const match = ua.match(/os ([\d_]+)/i);
+    if (match) result.osVersion = match[1].replace(/_/g, '.');
+  } else if (/macintosh|mac os/i.test(ua)) {
+    result.osName = 'macOS';
+    const match = ua.match(/mac os x ([\d_]+)/i);
     if (match) result.osVersion = match[1].replace(/_/g, '.');
   } else if (/android/i.test(ua)) {
     result.osName = 'Android';
