@@ -9,7 +9,7 @@ const WORD_SELECT = {
   id: true, zolai: true, english: true, pos: true, category: true,
   definition: true, example: true, explanation: true, synonyms: true,
   antonyms: true, related: true, variants: true, examples: true,
-  accuracy: true, tags: true, audioUrl: true,
+  accuracy: true, tags: true, audioUrl: true, ipa: true,
 } as const;
 
 const searchSchema = zValidator("query", z.object({

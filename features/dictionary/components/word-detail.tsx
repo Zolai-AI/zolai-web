@@ -52,6 +52,9 @@ export function WordDetail({ id }: Props) {
               )}
             </div>
             <p className="text-xl text-muted-foreground mt-1">{w.english}</p>
+            {w.ipa && (
+              <p className="text-xs font-mono text-muted-foreground mt-0.5">IPA: {w.ipa}</p>
+            )}
           </div>
           {w.category && (
             <span className={`text-xs font-semibold px-3 py-1 rounded-full shrink-0 ${posColor}`}>{w.category}</span>

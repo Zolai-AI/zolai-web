@@ -91,6 +91,7 @@ model VocabWord {
   accuracy    String?  @default("unverified")
   tags        Json     @default("[]")
   audioUrl    String?  @default("")
+  ipa         String?
   createdAt   DateTime @default(now())
 
   @@index([zolai])

@@ -15,6 +15,7 @@ export interface DictWord {
   accuracy?: string;
   tags: string[];
   audioUrl?: string;
+  ipa?: string;
 }
 
 export interface DictStats {

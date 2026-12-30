@@ -7,7 +7,7 @@ import type { Prisma } from "@/lib/generated/prisma";
 
 const wordSelect = {
   id: true, zolai: true, english: true,
-  pos: true, audioUrl: true, tags: true,
+  pos: true, audioUrl: true, ipa: true, tags: true,
 } satisfies Prisma.VocabWordSelect;
 
 const audioPronunciation = new Hono()

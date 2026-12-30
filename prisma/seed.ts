@@ -320,13 +320,32 @@ async function main() {
   }
   console.log("  ✅ Notifications created");
 
+  // ── Dictionary headwords ─────────────────────────────────────────────────────
+  console.log("🔄 Creating dictionary headwords...");
+  // NOTE: IPA values below are provisional placeholders and must be confirmed by a
+  // fluent Tedim/Zolai speaker before being treated as verified. Nothing here is
+  // marked accuracy "confirmed".
+  const headwords = [
+    { id: "vocab_zii_001", zolai: "zii", english: "market", category: "noun", pos: "noun", tags: ["market", "commerce", "headword"], ipa: null, accuracy: "unverified", definition: "Place where goods are bought and sold. Tedim: zii (also sai, vanzuakna, mehzuakna per speaker input).", example: "Ka zii khat lei hi." },
+    { id: "vocab_tuni_001", zolai: "tuni", english: "today", category: "noun", pos: "noun", tags: ["time", "headword"], ipa: null, accuracy: "unverified", definition: "Today. (Corrected spelling: 'tuni', not 'tunni'. See vocabulary corrections.)", example: "Tuni ka om hi." },
+  ];
+  for (const h of headwords) {
+    await prisma.vocabWord.upsert({
+      where: { id: h.id },
+      update: {},
+      create: { ...h, tags: h.tags as never },
+    });
+  }
+  console.log(`  ✅ Dictionary headwords created (${headwords.length})`);
+
   // ── Summary ────────────────────────────────────────────────────────────────
-  const [userCount, siteSettingCount, datasetStatCount, trainingRunCount, notifTemplateCount] = await Promise.all([
+  const [userCount, siteSettingCount, datasetStatCount, trainingRunCount, notifTemplateCount, vocabCount] = await Promise.all([
     prisma.user.count(),
     prisma.siteSetting.count(),
     prisma.datasetStat.count(),
     prisma.trainingRun.count(),
     prisma.notificationTemplate.count(),
+    prisma.vocabWord.count(),
   ]);
 
   console.log("\n" + "=".repeat(50));
@@ -337,6 +356,7 @@ async function main() {
   console.log(`  - Dataset stats: ${datasetStatCount}`);
   console.log(`  - Training runs: ${trainingRunCount}`);
   console.log(`  - Notification templates: ${notifTemplateCount}`);
+  console.log(`  - Dictionary headwords: ${vocabCount}`);
 }
 
 main()
