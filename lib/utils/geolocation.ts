@@ -32,7 +32,7 @@ export async function getLocationFromIp(ip: string): Promise<LocationData> {
   }
 }
 
-function isPrivateIp(ip: string): boolean {
+export function isPrivateIp(ip: string): boolean {
   const privateRanges = [
     /^127\./,
     /^10\./,
